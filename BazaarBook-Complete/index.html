@@ -1,70 +1,563 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#173d82"><meta name="description" content="BazaarBook — Digital Dukaan. Billing, udhar and shop finance management.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173d82">
+  <meta name="description" content="BazaarBook — Digital Dukaan. Billing, udhar and shop finance management.">
+
   <title>BazaarBook — Digital Dukaan</title>
-  <link rel="icon" href="assets/bazaarbook-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="icon" href="./assets/bazaarbook-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
+
 <body>
+
+<!-- LANDING PAGE -->
+
 <div id="landingPage" class="page">
+
   <header class="site-header wrap">
-    <a class="brand" href="#"><img src="assets/bazaarbook-logo.png" alt="BazaarBook"><span>Bazaar<span>Book</span><small>DIGITAL DUKAAN</small></span></a>
-    <nav class="desktop-nav"><a href="#solutions">Solutions</a><a href="#features">Features</a><a href="#about">About</a></nav>
-    <div class="header-actions"><button class="btn btn-ghost" data-open-auth="login">Log in</button><button class="btn btn-primary" data-open-auth="register">Create account</button></div>
-    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+    <a class="brand" href="#">
+      <img src="./assets/bazaarbook-logo.png" alt="BazaarBook">
+
+      <span>
+        Bazaar<span>Book</span>
+        <small>DIGITAL DUKAAN</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#solutions">Solutions</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost" data-open-auth="login">
+        Log in
+      </button>
+
+      <button class="btn btn-primary" data-open-auth="register">
+        Create account
+      </button>
+    </div>
+
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open menu">
+      ☰
+    </button>
+
   </header>
+
   <main>
+
+    <!-- HERO SECTION -->
+
     <section class="hero wrap">
-      <div class="hero-copy"><div class="eyebrow"><i></i> SMART SHOP MANAGEMENT</div><h1>Har Dukaan Ka,<br><em>Apna Hisab.</em></h1>
-        <p class="hero-lead">Billing, udhar aur poori dukaan ka hisaab — ab ek hi jagah, simple aur organized.</p>
-        <p class="hero-sub">Create bills, manage customers, track payments and understand your business finances without the paperwork.</p>
-        <div class="hero-actions"><button class="btn btn-primary btn-lg" data-open-auth="register">Get started <span>→</span></button><button class="btn btn-outline btn-lg" data-open-auth="login">Login to your account</button></div>
-        <div class="hero-note">✓ Made for everyday Indian businesses</div>
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <i></i> SMART SHOP MANAGEMENT
+        </div>
+
+        <h1>
+          Har Dukaan Ka,<br>
+          <em>Apna Hisab.</em>
+        </h1>
+
+        <p class="hero-lead">
+          Billing, udhar aur poori dukaan ka hisaab —
+          ab ek hi jagah, simple aur organized.
+        </p>
+
+        <p class="hero-sub">
+          Create bills, manage customers, track payments
+          and understand your business finances without the paperwork.
+        </p>
+
+        <div class="hero-actions">
+
+          <button class="btn btn-primary btn-lg" data-open-auth="register">
+            Get started <span>→</span>
+          </button>
+
+          <button class="btn btn-outline btn-lg" data-open-auth="login">
+            Login to your account
+          </button>
+
+        </div>
+
+        <div class="hero-note">
+          ✓ Made for everyday Indian businesses
+        </div>
+
       </div>
-      <div class="hero-visual"><div class="photo-frame"><img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85" alt="Retail shop interior"></div>
-        <div class="floating-card sales-card"><b>₹</b><div><small>Shop finances</small><strong>Clear daily hisaab</strong></div></div>
-        <div class="floating-card ledger-card"><b>▤</b><div><small>Customer khata</small><strong>All accounts in one place</strong></div></div>
+
+      <!-- UPDATED RETAIL SHOP IMAGE -->
+
+      <div class="hero-visual">
+
+        <div class="photo-frame">
+          <img
+            src="./assets/retail-shop.jpg"
+            alt="Indian retail shop interior"
+            loading="eager"
+          >
+        </div>
+
+        <div class="floating-card sales-card">
+
+          <b>₹</b>
+
+          <div>
+            <small>Shop finances</small>
+            <strong>Clear daily hisaab</strong>
+          </div>
+
+        </div>
+
+        <div class="floating-card ledger-card">
+
+          <b>▤</b>
+
+          <div>
+            <small>Customer khata</small>
+            <strong>All accounts in one place</strong>
+          </div>
+
+        </div>
+
       </div>
+
     </section>
-    <section class="trust-strip"><div class="wrap trust-grid"><div><strong>Simple</strong><span>Easy daily billing</span></div><div><strong>Organized</strong><span>Customer-wise hisaab</span></div><div><strong>Accessible</strong><span>Mobile, tablet & desktop</span></div><div><strong>Connected</strong><span>Share bills with customers</span></div></div></section>
-    <section class="section wrap" id="solutions"><div class="section-heading"><div class="eyebrow centered">ONE PLACE FOR YOUR BUSINESS</div><h2>Run your shop.<br><em>Keep every hisaab clear.</em></h2><p>Everyday tools for the work that keeps your shop moving.</p></div>
-      <div class="feature-grid" id="features"><article class="feature-card"><b class="feature-icon green">▤</b><h3>Smart Billing</h3><p>Create professional bills. Add products from stock or type an item manually.</p></article><article class="feature-card"><b class="feature-icon orange">₹</b><h3>Digital Bahi Khata</h3><p>Keep customer balances, payments and transaction history organized.</p></article><article class="feature-card"><b class="feature-icon blue">▦</b><h3>Stock Management</h3><p>Track products, purchase rates, selling rates and available stock.</p></article><article class="feature-card"><b class="feature-icon green">↗</b><h3>Shop Finance</h3><p>Track income, expenses, collections and business reports.</p></article></div>
+
+    <!-- TRUST STRIP -->
+
+    <section class="trust-strip">
+
+      <div class="wrap trust-grid">
+
+        <div>
+          <strong>Simple</strong>
+          <span>Easy daily billing</span>
+        </div>
+
+        <div>
+          <strong>Organized</strong>
+          <span>Customer-wise hisaab</span>
+        </div>
+
+        <div>
+          <strong>Accessible</strong>
+          <span>Mobile, tablet & desktop</span>
+        </div>
+
+        <div>
+          <strong>Connected</strong>
+          <span>Share bills with customers</span>
+        </div>
+
+      </div>
+
     </section>
-    <section class="cta-band wrap" id="about"><div><span class="eyebrow">BAZAARBOOK · DIGITAL DUKAAN</span><h2>Your shop deserves<br>a clearer hisaab.</h2></div><button class="btn btn-light btn-lg" data-open-auth="register">Create your account →</button></section>
+
+    <!-- SOLUTIONS -->
+
+    <section class="section wrap" id="solutions">
+
+      <div class="section-heading">
+
+        <div class="eyebrow centered">
+          ONE PLACE FOR YOUR BUSINESS
+        </div>
+
+        <h2>
+          Run your shop.<br>
+          <em>Keep every hisaab clear.</em>
+        </h2>
+
+        <p>
+          Everyday tools for the work that keeps your shop moving.
+        </p>
+
+      </div>
+
+      <div class="feature-grid" id="features">
+
+        <article class="feature-card">
+          <b class="feature-icon green">▤</b>
+          <h3>Smart Billing</h3>
+          <p>
+            Create professional bills. Add products from stock
+            or type an item manually.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <b class="feature-icon orange">₹</b>
+          <h3>Digital Bahi Khata</h3>
+          <p>
+            Keep customer balances, payments and transaction
+            history organized.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <b class="feature-icon blue">▦</b>
+          <h3>Stock Management</h3>
+          <p>
+            Track products, purchase rates, selling rates
+            and available stock.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <b class="feature-icon green">↗</b>
+          <h3>Shop Finance</h3>
+          <p>
+            Track income, expenses, collections
+            and business reports.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CTA SECTION -->
+
+    <section class="cta-band wrap" id="about">
+
+      <div>
+
+        <span class="eyebrow">
+          BAZAARBOOK · DIGITAL DUKAAN
+        </span>
+
+        <h2>
+          Your shop deserves<br>
+          a clearer hisaab.
+        </h2>
+
+      </div>
+
+      <button class="btn btn-light btn-lg" data-open-auth="register">
+        Create your account →
+      </button>
+
+    </section>
+
   </main>
-  <footer class="site-footer wrap"><span class="brand-mini">Bazaar<span>Book</span> · Digital Dukaan</span><span>© <span id="year"></span> BazaarBook</span><div><a href="mailto:support@bazaarbook.in">Contact</a></div></footer>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer wrap">
+
+    <span class="brand-mini">
+      Bazaar<span>Book</span> · Digital Dukaan
+    </span>
+
+    <span>
+      © <span id="year"></span> BazaarBook
+    </span>
+
+    <div>
+      <a href="mailto:support@bazaarbook.in">Contact</a>
+    </div>
+
+  </footer>
+
 </div>
 
-<div id="authPage" class="page hidden"><div class="auth-shell"><button class="back-home" id="backHome">← Back to home</button><div class="auth-brand"><img src="assets/bazaarbook-logo.png" alt="BazaarBook"><b>Bazaar<span>Book</span></b></div>
-  <div class="auth-card"><div class="auth-tabs"><button class="active" data-auth-tab="login">Login</button><button data-auth-tab="register">Create account</button></div>
-    <div id="authTitle"><h1>Welcome back</h1><p>Login to manage your dukaan.</p></div>
-    <button class="google-btn" id="googleLogin"><b class="google-g">G</b> Continue with Google</button><div class="or-line"><span>or use your account</span></div>
-    <div class="auth-methods"><button class="method active" data-method="email">Email + Password</button><button class="method" data-method="phone">Mobile + Password</button></div>
-    <form id="authForm"><label id="identityLabel" for="identityInput">Email address</label><input id="identityInput" type="email" placeholder="you@example.com" autocomplete="username" required>
-      <label for="passwordInput">Password</label><input id="passwordInput" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required>
-      <div id="authHint" class="form-hint">Use your registered email and password.</div><button class="btn btn-primary full" type="submit" id="authSubmit">Login</button></form>
-    <p class="auth-legal">By continuing, you agree to BazaarBook's Terms & Privacy Policy.</p><p id="authMessage" class="auth-message" aria-live="polite"></p>
-  </div><p class="auth-foot">Har Dukaan Ka, Apna Hisab.</p></div></div>
+
+<!-- AUTHENTICATION PAGE -->
+
+<div id="authPage" class="page hidden">
+
+  <div class="auth-shell">
+
+    <button class="back-home" id="backHome">
+      ← Back to home
+    </button>
+
+    <div class="auth-brand">
+
+      <img src="./assets/bazaarbook-logo.png" alt="BazaarBook">
+
+      <b>
+        Bazaar<span>Book</span>
+      </b>
+
+    </div>
+
+    <div class="auth-card">
+
+      <div class="auth-tabs">
+
+        <button class="active" data-auth-tab="login">
+          Login
+        </button>
+
+        <button data-auth-tab="register">
+          Create account
+        </button>
+
+      </div>
+
+      <div id="authTitle">
+        <h1>Welcome back</h1>
+        <p>Login to manage your dukaan.</p>
+      </div>
+
+      <button class="google-btn" id="googleLogin">
+        <b class="google-g">G</b>
+        Continue with Google
+      </button>
+
+      <div class="or-line">
+        <span>or use your account</span>
+      </div>
+
+      <div class="auth-methods">
+
+        <button class="method active" data-method="email">
+          Email + Password
+        </button>
+
+        <button class="method" data-method="phone">
+          Mobile + Password
+        </button>
+
+      </div>
+
+      <form id="authForm">
+
+        <label id="identityLabel" for="identityInput">
+          Email address
+        </label>
+
+        <input
+          id="identityInput"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="username"
+          required
+        >
+
+        <label for="passwordInput">
+          Password
+        </label>
+
+        <input
+          id="passwordInput"
+          type="password"
+          placeholder="At least 8 characters"
+          minlength="8"
+          autocomplete="current-password"
+          required
+        >
+
+        <div id="authHint" class="form-hint">
+          Use your registered email and password.
+        </div>
+
+        <button class="btn btn-primary full" type="submit" id="authSubmit">
+          Login
+        </button>
+
+      </form>
+
+      <p class="auth-legal">
+        By continuing, you agree to BazaarBook's Terms & Privacy Policy.
+      </p>
+
+      <p id="authMessage" class="auth-message" aria-live="polite"></p>
+
+    </div>
+
+    <p class="auth-foot">
+      Har Dukaan Ka, Apna Hisab.
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- APPLICATION PAGE -->
 
 <div id="appPage" class="page hidden">
-  <aside class="sidebar" id="sidebar"><div class="side-brand"><img src="assets/bazaarbook-logo.png" alt=""><b>Bazaar<span>Book</span></b></div>
-    <div class="shop-switch"><span class="shop-avatar">B</span><span><b id="sideShopName">My Shop</b><small>Shop workspace</small></span></div>
-    <nav class="side-nav"><small class="nav-caption">WORKSPACE</small><button class="nav-item active" data-view="overview">▦ <span>Overview</span></button><button class="nav-item" data-view="billing">▤ <span>Create bill</span></button><button class="nav-item" data-view="customers">♙ <span>Customers</span></button><button class="nav-item" data-view="inventory">▣ <span>Inventory</span></button><small class="nav-caption">ACCOUNTS</small><button class="nav-item" data-view="khata">₹ <span>Bahi khata</span></button><button class="nav-item" data-view="finance">↗ <span>Income & expenses</span></button><button class="nav-item" data-view="reports">▥ <span>Reports</span></button><small class="nav-caption">PREFERENCES</small><button class="nav-item" data-view="settings">⚙ <span>Shop settings</span></button></nav>
-    <div class="sidebar-bottom"><div class="help-box"><b>Need a hand?</b><span>Keep your shop running smoothly.</span></div><button class="nav-item" id="logoutBtn">↪ <span>Log out</span></button></div>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="side-brand">
+
+      <img src="./assets/bazaarbook-logo.png" alt="">
+
+      <b>
+        Bazaar<span>Book</span>
+      </b>
+
+    </div>
+
+    <div class="shop-switch">
+
+      <span class="shop-avatar">B</span>
+
+      <span>
+        <b id="sideShopName">My Shop</b>
+        <small>Shop workspace</small>
+      </span>
+
+    </div>
+
+    <nav class="side-nav">
+
+      <small class="nav-caption">WORKSPACE</small>
+
+      <button class="nav-item active" data-view="overview">
+        ▦ <span>Overview</span>
+      </button>
+
+      <button class="nav-item" data-view="billing">
+        ▤ <span>Create bill</span>
+      </button>
+
+      <button class="nav-item" data-view="customers">
+        ♙ <span>Customers</span>
+      </button>
+
+      <button class="nav-item" data-view="inventory">
+        ▣ <span>Inventory</span>
+      </button>
+
+      <small class="nav-caption">ACCOUNTS</small>
+
+      <button class="nav-item" data-view="khata">
+        ₹ <span>Bahi khata</span>
+      </button>
+
+      <button class="nav-item" data-view="finance">
+        ↗ <span>Income & expenses</span>
+      </button>
+
+      <button class="nav-item" data-view="reports">
+        ▥ <span>Reports</span>
+      </button>
+
+      <small class="nav-caption">PREFERENCES</small>
+
+      <button class="nav-item" data-view="settings">
+        ⚙ <span>Shop settings</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="help-box">
+        <b>Need a hand?</b>
+        <span>Keep your shop running smoothly.</span>
+      </div>
+
+      <button class="nav-item" id="logoutBtn">
+        ↪ <span>Log out</span>
+      </button>
+
+    </div>
+
   </aside>
-  <div class="app-main"><header class="app-topbar"><button class="mobile-menu app-menu" id="appMenuBtn">☰</button><div><span class="top-date" id="todayLabel"></span><h2 id="topTitle">Overview</h2></div><div class="top-actions"><span class="profile-avatar">B</span><span id="profileName">Shop owner</span></div></header><main class="workspace" id="workspace"></main>
-    <nav class="mobile-bottom"><button class="active" data-view="overview">▦<small>Home</small></button><button data-view="billing">▤<small>Bill</small></button><button data-view="customers">♙<small>Customers</small></button><button data-view="khata">₹<small>Khata</small></button><button data-view="settings">⚙<small>More</small></button></nav>
+
+  <div class="app-main">
+
+    <header class="app-topbar">
+
+      <button class="mobile-menu app-menu" id="appMenuBtn">
+        ☰
+      </button>
+
+      <div>
+        <span class="top-date" id="todayLabel"></span>
+        <h2 id="topTitle">Overview</h2>
+      </div>
+
+      <div class="top-actions">
+
+        <span class="profile-avatar">B</span>
+
+        <span id="profileName">Shop owner</span>
+
+      </div>
+
+    </header>
+
+    <main class="workspace" id="workspace"></main>
+
+    <nav class="mobile-bottom">
+
+      <button class="active" data-view="overview">
+        ▦ <small>Home</small>
+      </button>
+
+      <button data-view="billing">
+        ▤ <small>Bill</small>
+      </button>
+
+      <button data-view="customers">
+        ♙ <small>Customers</small>
+      </button>
+
+      <button data-view="khata">
+        ₹ <small>Khata</small>
+      </button>
+
+      <button data-view="settings">
+        ⚙ <small>More</small>
+      </button>
+
+    </nav>
+
   </div>
+
 </div>
+
+
+<!-- GLOBAL ELEMENTS -->
+
 <div id="toast" class="toast"></div>
+
 <div id="printArea"></div>
+
+
+<!-- FIREBASE -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+
+<!-- PDF LIBRARY -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="./firebase-config.js"></script><script src="./app.js?v=3"></script>
-</body></html>
+
+
+<!-- PROJECT CONFIGURATION AND JAVASCRIPT -->
+
+<script src="./firebase-config.js"></script>
+
+<script src="./app.js?v=4"></script>
+
+</body>
+</html>
