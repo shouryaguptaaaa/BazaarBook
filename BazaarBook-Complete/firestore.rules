@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A signed-in user can access only their own shop data.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      match /{collection}/{document=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId
+          && collection in ['customers','products','bills','transactions','expenses'];
+      }
+    }
+    // Phone/password hashes are server-only. Cloud Functions use Admin SDK.
+    match /phoneCredentials/{phone} {
+      allow read, write: if false;
+    }
+  }
+}
