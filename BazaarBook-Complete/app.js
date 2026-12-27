@@ -1,4 +1,3 @@
-
 /* =========================================================
    BAZAARBOOK - COMPLETE APPLICATION
    PDF invoice layout supports multiple items and pages.
@@ -1115,10 +1114,11 @@ async function saveBill() {
 
 /* =========================================================
    PDF INVOICE TEMPLATE
-   - Automatic item wrapping
-   - Automatic page breaks
-   - Fixed table column alignment
-   - Totals and signature stay inside page
+   - Complete invoice inside outer border box
+   - Totals inside separate compact box
+   - No line above TOTAL
+   - BazaarBook footer inside outer box
+   - Automatic item wrapping and page breaks
 ========================================================= */
 
 async function makePdfBlob(b) {
@@ -1142,8 +1142,8 @@ async function makePdfBlob(b) {
     height: 297,
     left: 14,
     right: 196,
-    bottom: 268,
-    footer: 287
+    bottom: 267,
+    footer: 281
   };
 
   const shop = state.shop || {};
@@ -1164,7 +1164,26 @@ async function makePdfBlob(b) {
   function drawLine(position, color = 190) {
     doc.setDrawColor(color);
     doc.setLineWidth(0.25);
-    doc.line(PAGE.left, position, PAGE.right, position);
+    doc.line(PAGE.left + 2, position, PAGE.right - 2, position);
+  }
+
+  /*
+    Outer invoice box:
+    Drawn on every page so multi-page invoices
+    also remain neatly enclosed.
+  */
+  function drawOuterBox() {
+    doc.setDrawColor(185, 190, 200);
+    doc.setLineWidth(0.45);
+    doc.roundedRect(
+      9,
+      9,
+      192,
+      279,
+      2,
+      2,
+      "S"
+    );
   }
 
   function drawFooter() {
@@ -1173,22 +1192,27 @@ async function makePdfBlob(b) {
     for (let i = 1; i <= pages; i++) {
       doc.setPage(i);
 
-      font(8);
-      doc.setTextColor(110);
+      font(8, true);
+      doc.setTextColor(75);
 
       doc.text(
-        "Computer generated receipt | Bill by BazaarBook",
+        "Bill by BazaarBook",
         105,
         PAGE.footer,
         { align: "center" }
       );
 
+      font(7);
+      doc.setTextColor(125);
+
       doc.text(
         `Page ${i} of ${pages}`,
-        PAGE.right,
+        PAGE.right - 2,
         PAGE.footer,
         { align: "right" }
       );
+
+      drawOuterBox();
     }
   }
 
@@ -1407,7 +1431,7 @@ async function makePdfBlob(b) {
       nameLines.length * 4.5 + 3
     );
 
-    if (y + rowHeight > PAGE.bottom) {
+    if (y + rowHeight > PAGE.bottom - 45) {
       addPageForItems();
     }
 
@@ -1451,7 +1475,7 @@ async function makePdfBlob(b) {
     drawLine(y, 215);
   });
 
-  // TOTALS SECTION
+  // TOTALS SECTION - SEPARATE SMALL BOX
 
   y += 7;
 
@@ -1463,43 +1487,64 @@ async function makePdfBlob(b) {
     ["Balance Due", pdfMoney(b.balance)]
   ];
 
-  const totalsHeight = 42;
+  const totalsBoxX = 112;
+  const totalsBoxWidth = 84;
+  const totalsBoxPadding = 5;
+  const totalsRowHeight = 7;
+  const totalsBoxHeight =
+    totalsBoxPadding * 2 + totalRows.length * totalsRowHeight + 2;
 
-  if (y + totalsHeight > PAGE.bottom) {
+  if (y + totalsBoxHeight > PAGE.bottom - 35) {
     addPageForDetails();
     y += 5;
   }
 
-  const labelX = 130;
-  const valueX = PAGE.right;
+  // Compact totals box
+  doc.setDrawColor(190, 195, 205);
+  doc.setLineWidth(0.35);
+
+  doc.roundedRect(
+    totalsBoxX,
+    y,
+    totalsBoxWidth,
+    totalsBoxHeight,
+    1.5,
+    1.5,
+    "S"
+  );
+
+  let totalsY = y + totalsBoxPadding + 3;
 
   totalRows.forEach((row, index) => {
     const isTotal = index === 2;
 
     if (isTotal) {
-      drawLine(y - 3);
-      font(12, true);
-    } else {
       font(10, true);
+      doc.setTextColor(20);
+    } else {
+      font(8.5, index === 4);
+      doc.setTextColor(45);
     }
 
-    doc.setTextColor(25);
-
-    doc.text(row[0], labelX, y);
+    doc.text(
+      row[0],
+      totalsBoxX + 4,
+      totalsY
+    );
 
     doc.text(
       row[1],
-      valueX,
-      y,
+      totalsBoxX + totalsBoxWidth - 4,
+      totalsY,
       { align: "right" }
     );
 
-    y += isTotal ? 9 : 7;
+    totalsY += totalsRowHeight;
   });
 
-  // NOTES AND TERMS
+  y += totalsBoxHeight + 8;
 
-  y += 8;
+  // NOTES AND TERMS
 
   function addTextSection(title, value) {
     const lines = doc.splitTextToSize(
@@ -1509,7 +1554,7 @@ async function makePdfBlob(b) {
 
     const height = 5 + lines.length * 4.5 + 5;
 
-    if (y + height > PAGE.bottom) {
+    if (y + height > PAGE.bottom - 24) {
       addPageForDetails();
       y += 5;
     }
@@ -1542,7 +1587,7 @@ async function makePdfBlob(b) {
 
   const signatureHeight = shop.signature ? 31 : 18;
 
-  if (y + signatureHeight > PAGE.bottom) {
+  if (y + signatureHeight > PAGE.bottom - 20) {
     addPageForDetails();
     y += 5;
   }
@@ -1585,7 +1630,7 @@ async function makePdfBlob(b) {
     { align: "right" }
   );
 
-  // FOOTER ON EVERY PAGE
+  // OUTER BORDER AND FOOTER ON EVERY PAGE
 
   drawFooter();
 
