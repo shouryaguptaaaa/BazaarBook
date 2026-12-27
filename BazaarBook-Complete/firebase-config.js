@@ -1,6 +1,6 @@
 
 window.BAZAARBOOK_FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  apiKey: "AIzaSyCtxwNVX1PDQqOPxF7zxoLDsMgtSjl-vQw",
   authDomain: "bazaarbook-93aa9.firebaseapp.com",
   projectId: "bazaarbook-93aa9",
   storageBucket: "bazaarbook-93aa9.firebasestorage.app",
