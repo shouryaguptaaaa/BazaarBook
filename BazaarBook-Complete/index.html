@@ -13,10 +13,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 
 <body>
@@ -92,12 +93,18 @@
 
       </div>
 
+      <!-- UPDATED HERO IMAGE -->
+
       <div class="hero-visual">
 
         <div class="photo-frame">
           <img
-            src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85"
-            alt="Retail shop interior">
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
+            alt="Modern retail shop interior"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1200&q=85';">
         </div>
 
         <div class="floating-card sales-card">
@@ -389,7 +396,6 @@
         ▣ <span>Inventory</span>
       </button>
 
-
       <small class="nav-caption">PURCHASE & SALES</small>
 
       <button class="nav-item" data-view="suppliers">
@@ -407,7 +413,6 @@
       <button class="nav-item" data-view="returns">
         ↩ <span>Sales returns</span>
       </button>
-
 
       <small class="nav-caption">ACCOUNTS</small>
 
@@ -427,13 +432,11 @@
         ▥ <span>Reports</span>
       </button>
 
-
       <small class="nav-caption">BUSINESS</small>
 
       <button class="nav-item" data-view="branches">
         ▦ <span>Branches & staff</span>
       </button>
-
 
       <small class="nav-caption">PREFERENCES</small>
 
@@ -457,7 +460,6 @@
     </div>
 
   </aside>
-
 
   <div class="app-main">
 
@@ -525,21 +527,16 @@
 <!-- FIREBASE -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 
 <!-- PDF GENERATION -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-
 <!-- APPLICATION FILES -->
 
 <script src="./firebase-config.js"></script>
-
 <script src="./app.js?v=5"></script>
 
 </body>
