@@ -5,18 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173d82">
-  <meta name="description" content="BazaarBook — Digital Dukaan. Billing, udhar and shop finance management.">
+  <meta name="description" content="BazaarBook — Digital Dukaan. Complete shop billing, inventory, accounting and business management.">
 
   <title>BazaarBook — Digital Dukaan</title>
 
-  <link rel="icon" href="./assets/bazaarbook-logo.png">
+  <link rel="icon" href="assets/bazaarbook-logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 
 <body>
@@ -28,8 +28,7 @@
   <header class="site-header wrap">
 
     <a class="brand" href="#">
-      <img src="./assets/bazaarbook-logo.png" alt="BazaarBook">
-
+      <img src="assets/bazaarbook-logo.png" alt="BazaarBook">
       <span>
         Bazaar<span>Book</span>
         <small>DIGITAL DUKAAN</small>
@@ -43,24 +42,15 @@
     </nav>
 
     <div class="header-actions">
-      <button class="btn btn-ghost" data-open-auth="login">
-        Log in
-      </button>
-
-      <button class="btn btn-primary" data-open-auth="register">
-        Create account
-      </button>
+      <button class="btn btn-ghost" data-open-auth="login">Log in</button>
+      <button class="btn btn-primary" data-open-auth="register">Create account</button>
     </div>
 
-    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open menu">
-      ☰
-    </button>
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open menu">☰</button>
 
   </header>
 
   <main>
-
-    <!-- HERO SECTION -->
 
     <section class="hero wrap">
 
@@ -81,12 +71,12 @@
         </p>
 
         <p class="hero-sub">
-          Create bills, manage customers, track payments
-          and understand your business finances without the paperwork.
+          Create bills, manage customers, track payments,
+          control inventory and understand your business finances
+          without paperwork.
         </p>
 
         <div class="hero-actions">
-
           <button class="btn btn-primary btn-lg" data-open-auth="register">
             Get started <span>→</span>
           </button>
@@ -94,7 +84,6 @@
           <button class="btn btn-outline btn-lg" data-open-auth="login">
             Login to your account
           </button>
-
         </div>
 
         <div class="hero-note">
@@ -103,48 +92,35 @@
 
       </div>
 
-      <!-- UPDATED RETAIL SHOP IMAGE -->
-
       <div class="hero-visual">
 
         <div class="photo-frame">
           <img
-            src="./assets/retail-shop.jpg"
-            alt="Indian retail shop interior"
-            loading="eager"
-          >
+            src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85"
+            alt="Retail shop interior">
         </div>
 
         <div class="floating-card sales-card">
-
           <b>₹</b>
-
           <div>
             <small>Shop finances</small>
             <strong>Clear daily hisaab</strong>
           </div>
-
         </div>
 
         <div class="floating-card ledger-card">
-
           <b>▤</b>
-
           <div>
             <small>Customer khata</small>
             <strong>All accounts in one place</strong>
           </div>
-
         </div>
 
       </div>
 
     </section>
 
-    <!-- TRUST STRIP -->
-
     <section class="trust-strip">
-
       <div class="wrap trust-grid">
 
         <div>
@@ -168,10 +144,7 @@
         </div>
 
       </div>
-
     </section>
-
-    <!-- SOLUTIONS -->
 
     <section class="section wrap" id="solutions">
 
@@ -225,8 +198,7 @@
           <b class="feature-icon green">↗</b>
           <h3>Shop Finance</h3>
           <p>
-            Track income, expenses, collections
-            and business reports.
+            Track income, expenses, collections and business reports.
           </p>
         </article>
 
@@ -234,21 +206,14 @@
 
     </section>
 
-    <!-- CTA SECTION -->
-
     <section class="cta-band wrap" id="about">
 
       <div>
-
-        <span class="eyebrow">
-          BAZAARBOOK · DIGITAL DUKAAN
-        </span>
-
+        <span class="eyebrow">BAZAARBOOK · DIGITAL DUKAAN</span>
         <h2>
           Your shop deserves<br>
           a clearer hisaab.
         </h2>
-
       </div>
 
       <button class="btn btn-light btn-lg" data-open-auth="register">
@@ -258,8 +223,6 @@
     </section>
 
   </main>
-
-  <!-- FOOTER -->
 
   <footer class="site-footer wrap">
 
@@ -291,27 +254,15 @@
     </button>
 
     <div class="auth-brand">
-
-      <img src="./assets/bazaarbook-logo.png" alt="BazaarBook">
-
-      <b>
-        Bazaar<span>Book</span>
-      </b>
-
+      <img src="assets/bazaarbook-logo.png" alt="BazaarBook">
+      <b>Bazaar<span>Book</span></b>
     </div>
 
     <div class="auth-card">
 
       <div class="auth-tabs">
-
-        <button class="active" data-auth-tab="login">
-          Login
-        </button>
-
-        <button data-auth-tab="register">
-          Create account
-        </button>
-
+        <button class="active" data-auth-tab="login">Login</button>
+        <button data-auth-tab="register">Create account</button>
       </div>
 
       <div id="authTitle">
@@ -354,9 +305,7 @@
           required
         >
 
-        <label for="passwordInput">
-          Password
-        </label>
+        <label for="passwordInput">Password</label>
 
         <input
           id="passwordInput"
@@ -371,7 +320,11 @@
           Use your registered email and password.
         </div>
 
-        <button class="btn btn-primary full" type="submit" id="authSubmit">
+        <button
+          class="btn btn-primary full"
+          type="submit"
+          id="authSubmit"
+        >
           Login
         </button>
 
@@ -394,20 +347,15 @@
 </div>
 
 
-<!-- APPLICATION PAGE -->
+<!-- MAIN APPLICATION -->
 
 <div id="appPage" class="page hidden">
 
   <aside class="sidebar" id="sidebar">
 
     <div class="side-brand">
-
-      <img src="./assets/bazaarbook-logo.png" alt="">
-
-      <b>
-        Bazaar<span>Book</span>
-      </b>
-
+      <img src="assets/bazaarbook-logo.png" alt="">
+      <b>Bazaar<span>Book</span></b>
     </div>
 
     <div class="shop-switch">
@@ -441,6 +389,26 @@
         ▣ <span>Inventory</span>
       </button>
 
+
+      <small class="nav-caption">PURCHASE & SALES</small>
+
+      <button class="nav-item" data-view="suppliers">
+        ♙ <span>Suppliers</span>
+      </button>
+
+      <button class="nav-item" data-view="purchases">
+        ＋ <span>Purchase entry</span>
+      </button>
+
+      <button class="nav-item" data-view="quotations">
+        ▤ <span>Quotations</span>
+      </button>
+
+      <button class="nav-item" data-view="returns">
+        ↩ <span>Sales returns</span>
+      </button>
+
+
       <small class="nav-caption">ACCOUNTS</small>
 
       <button class="nav-item" data-view="khata">
@@ -451,9 +419,21 @@
         ↗ <span>Income & expenses</span>
       </button>
 
+      <button class="nav-item" data-view="cashbook">
+        ▣ <span>Cash & bank book</span>
+      </button>
+
       <button class="nav-item" data-view="reports">
         ▥ <span>Reports</span>
       </button>
+
+
+      <small class="nav-caption">BUSINESS</small>
+
+      <button class="nav-item" data-view="branches">
+        ▦ <span>Branches & staff</span>
+      </button>
+
 
       <small class="nav-caption">PREFERENCES</small>
 
@@ -478,6 +458,7 @@
 
   </aside>
 
+
   <div class="app-main">
 
     <header class="app-topbar">
@@ -492,11 +473,8 @@
       </div>
 
       <div class="top-actions">
-
         <span class="profile-avatar">B</span>
-
         <span id="profileName">Shop owner</span>
-
       </div>
 
     </header>
@@ -506,23 +484,28 @@
     <nav class="mobile-bottom">
 
       <button class="active" data-view="overview">
-        ▦ <small>Home</small>
+        ▦
+        <small>Home</small>
       </button>
 
       <button data-view="billing">
-        ▤ <small>Bill</small>
+        ▤
+        <small>Bill</small>
       </button>
 
       <button data-view="customers">
-        ♙ <small>Customers</small>
+        ♙
+        <small>Customers</small>
       </button>
 
       <button data-view="khata">
-        ₹ <small>Khata</small>
+        ₹
+        <small>Khata</small>
       </button>
 
       <button data-view="settings">
-        ⚙ <small>More</small>
+        ⚙
+        <small>More</small>
       </button>
 
     </nav>
@@ -548,16 +531,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 
-<!-- PDF LIBRARY -->
+<!-- PDF GENERATION -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
-<!-- PROJECT CONFIGURATION AND JAVASCRIPT -->
+<!-- APPLICATION FILES -->
 
 <script src="./firebase-config.js"></script>
 
-<script src="./app.js?v=4"></script>
+<script src="./app.js?v=5"></script>
 
 </body>
 </html>
