@@ -62,120 +62,68 @@ async function makePdfBlob(b){
   const left=14,right=196,width=right-left,bottom=276;
   const shop=state.shop||{};
   let y=14;
-
+  const pdfMoney=value=>"Rs. "+(Number(value)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const drawFooter=()=>{
     const pages=doc.getNumberOfPages();
     for(let p=1;p<=pages;p++){
       doc.setPage(p);doc.setDrawColor(210,215,225);doc.line(left,285,right,285);
       doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(100,105,115);
-      doc.text("This is a computer generated receipt — Bill by BazaarBook",105,290,{align:"center"});
+      doc.text("This is a computer generated receipt - Bill by BazaarBook",105,290,{align:"center"});
       if(pages>1)doc.text(`Page ${p} of ${pages}`,right,290,{align:"right"});
     }
   };
   const drawShopHeader=async(continued=false)=>{
     const top=continued?13:14;
-    if(!continued){
-      try{
-        const img=new Image();img.src="assets/bazaarbook-logo.png";
-        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
-        const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
-        c.getContext("2d").drawImage(img,0,0);doc.addImage(c.toDataURL("image/png"),"PNG",left,top,29,23);
-      }catch(e){}
-    }
-    doc.setTextColor(25,35,55);doc.setFont("helvetica","bold");doc.setFontSize(continued?14:18);
-    doc.text(shop.name||"SHOP NAME",105,top+(continued?7:9),{align:"center"});
-    doc.setFont("helvetica","normal");doc.setFontSize(8.5);
-    const address=doc.splitTextToSize(String(shop.address||""),continued?120:125);
-    if(!continued&&address.length)doc.text(address.slice(0,2),105,top+15,{align:"center"});
-    doc.text(`GSTIN: ${shop.gstin||"—"} | Mobile: ${shop.phone||"—"}`,105,top+(continued?13:21),{align:"center"});
-    doc.setFont("helvetica","bold");doc.setFontSize(continued?12:16);
-    doc.text(continued?"INVOICE (CONTINUED)":"INVOICE",right,top+7,{align:"right"});
-    if(continued){doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text(`Invoice No: ${b.no}`,left,top+20);}
-    y=top+(continued?27:34);
-    doc.setDrawColor(90,105,130);doc.line(left,y,right,y);y+=6;
+    if(!continued){try{const img=new Image();img.src="assets/bazaarbook-logo.png";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);doc.addImage(c.toDataURL("image/png"),"PNG",left,top,29,23)}catch(e){}}
+    doc.setTextColor(25,35,55);doc.setFont("helvetica","bold");doc.setFontSize(continued?14:18);doc.text(shop.name||"SHOP NAME",105,top+(continued?7:9),{align:"center"});
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);const address=doc.splitTextToSize(String(shop.address||""),continued?120:125);if(!continued&&address.length)doc.text(address.slice(0,2),105,top+15,{align:"center"});
+    doc.text(`GSTIN: ${shop.gstin||"-"} | Mobile: ${shop.phone||"-"}`,105,top+(continued?13:21),{align:"center"});
+    doc.setFont("helvetica","bold");doc.setFontSize(continued?12:16);doc.text(continued?"INVOICE (CONTINUED)":"INVOICE",right,top+7,{align:"right"});
+    if(continued){doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text(`Invoice No: ${b.no||"-"}`,left,top+20)}
+    y=top+(continued?27:34);doc.setDrawColor(90,105,130);doc.line(left,y,right,y);y+=6;
   };
-  const drawTableHead=()=>{
-    doc.setFillColor(232,237,249);doc.setDrawColor(175,185,205);doc.rect(left,y,width,8,"FD");
-    doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(30,40,60);
-    doc.text("Sr.",left+3,y+5.3);doc.text("Item",left+14,y+5.3);
-    doc.text("Qty",left+111,y+5.3,{align:"center"});doc.text("Rate",left+143,y+5.3,{align:"center"});
-    doc.text("Amount",right-3,y+5.3,{align:"right"});y+=8;
-  };
-  const nextTablePage=async()=>{doc.addPage();await drawShopHeader(true);drawTableHead();};
-
+  const drawTableHead=()=>{doc.setFillColor(232,237,249);doc.setDrawColor(175,185,205);doc.rect(left,y,width,8,"FD");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(30,40,60);doc.text("Sr.",left+3,y+5.3);doc.text("Item",left+14,y+5.3);doc.text("Qty",left+111,y+5.3,{align:"center"});doc.text("Rate",left+143,y+5.3,{align:"center"});doc.text("Amount",right-3,y+5.3,{align:"right"});y+=8};
+  const pageFrameStarts=[12],pageFrameEnds=[];
+  const nextTablePage=async()=>{pageFrameEnds.push(Math.min(bottom,y+4));doc.addPage();pageFrameStarts.push(11);await drawShopHeader(true);drawTableHead()};
   await drawShopHeader(false);
-  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(35,40,50);
-  doc.text(`Invoice No: ${b.no||"—"}`,left,y);doc.text(`Date: ${b.date||"—"}`,right,y,{align:"right"});y+=7;
-  doc.setFillColor(242,245,250);doc.setDrawColor(205,212,225);doc.rect(left,y,width,8,"FD");
-  doc.setFont("helvetica","bold");doc.text("BILL TO",left+3,y+5.3);y+=13;
-  doc.setFont("helvetica","normal");doc.text(`Customer: ${b.customer||"Walk-in"}`,left,y);
-  doc.text(`Mobile: ${b.mobile||"—"}`,right,y,{align:"right"});y+=8;
-  drawTableHead();
-
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(35,40,50);doc.text(`Invoice No: ${b.no||"-"}`,left,y);doc.text(`Date: ${b.date||"-"}`,right,y,{align:"right"});y+=7;
+  doc.setFillColor(242,245,250);doc.setDrawColor(205,212,225);doc.rect(left,y,width,8,"FD");doc.setFont("helvetica","bold");doc.text("BILL TO",left+3,y+5.3);y+=13;
+  doc.setFont("helvetica","normal");doc.text(`Customer: ${b.customer||"Walk-in"}`,left,y);doc.text(`Mobile: ${b.mobile||"-"}`,right,y,{align:"right"});y+=8;drawTableHead();
   doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(35,40,50);
   const itemRows=Array.isArray(b.items)?b.items:[];
   for(let i=0;i<itemRows.length;i++){
-    const it=itemRows[i]||{};
-    const nameLines=doc.splitTextToSize(String(it.name||""),91);
-    const lineHeight=4.1,rowH=Math.max(8,nameLines.length*lineHeight+3);
-    if(y+rowH>bottom){await nextTablePage();doc.setFont("helvetica","normal");doc.setFontSize(8.5);}
-    doc.setDrawColor(215,219,228);doc.rect(left,y,width,rowH);
-    doc.text(String(i+1),left+3,y+5);
-    doc.text(nameLines,left+14,y+4.5);
-    doc.text(String(it.qty??""),left+111,y+5,{align:"center"});
-    doc.text(money(it.rate),left+143,y+5,{align:"center"});
-    doc.text(money(it.amount??((+it.qty||0)*(+it.rate||0))),right-3,y+5,{align:"right"});
-    y+=rowH;
+    const it=itemRows[i]||{},nameLines=doc.splitTextToSize(String(it.name||""),91),rowH=Math.max(8,nameLines.length*4.1+3);
+    if(y+rowH>bottom){await nextTablePage();doc.setFont("helvetica","normal");doc.setFontSize(8.5)}
+    doc.setDrawColor(215,219,228);doc.rect(left,y,width,rowH);doc.text(String(i+1),left+3,y+5);doc.text(nameLines,left+14,y+4.5);doc.text(String(it.qty??""),left+111,y+5,{align:"center"});doc.text(pdfMoney(it.rate),left+143,y+5,{align:"center"});doc.text(pdfMoney(it.amount??((+it.qty||0)*(+it.rate||0))),right-3,y+5,{align:"right"});y+=rowH;
   }
-  if(y+10>bottom){await nextTablePage();doc.setFont("helvetica","normal");doc.setFontSize(8.5);}
-  doc.setFillColor(242,245,250);doc.setDrawColor(175,185,205);doc.rect(left,y,width,9,"FD");
-  doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("TOTAL",left+14,y+6);
-  doc.text(money(b.total),right-3,y+6,{align:"right"});y+=14;
-
-  const wrap=(label,value,maxWidth)=>{
-    doc.setFont("helvetica","bold");doc.setFontSize(8.5);
-    const heading=doc.splitTextToSize(label,maxWidth);
-    doc.setFont("helvetica","normal");doc.setFontSize(8);
-    const body=doc.splitTextToSize(String(value||"—"),maxWidth);
-    return {heading,body};
-  };
-  const notes=wrap("NOTES",b.notes||"Thank you for your business.",94);
-  const terms=wrap("TERMS & CONDITIONS",shop.terms||"General Terms & Conditions apply.",94);
-  const words=`Rupees ${money(b.total).replace("₹","")} only`;
-  const wordLines=doc.splitTextToSize(`Total in words: ${words}`,width-10);
-  const leftContentH=7+wordLines.length*4+5+5+notes.body.length*4+5+5+terms.body.length*4;
-  const outerH=Math.max(59,leftContentH+29,51);
-  if(y+outerH>bottom){doc.addPage();await drawShopHeader(true);y+=2;}
-  const boxY=y,summaryX=117,summaryW=79,notesX=left+5,notesW=96;
-  doc.setDrawColor(115,130,155);doc.setLineWidth(.45);doc.roundedRect(left,boxY,width,outerH,2,2,"S");
-  doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(25,40,65);
-  doc.text("INVOICE CLOSING DETAILS",left+5,boxY+7);
-  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(45,50,60);
-  let ly=boxY+14;
-  doc.text(wordLines,notesX,ly);ly+=wordLines.length*4+4;
-  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("NOTES",notesX,ly);ly+=4.5;
-  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(notes.body,notesX,ly);ly+=notes.body.length*4+4;
-  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("TERMS & CONDITIONS",notesX,ly);ly+=4.5;
-  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(terms.body,notesX,ly);
-
-  const summaryY=boxY+12,summaryH=43;
-  doc.setDrawColor(155,166,185);doc.setFillColor(248,249,252);doc.roundedRect(summaryX,summaryY,summaryW,summaryH,1.5,1.5,"FD");
-  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(25,40,65);
-  doc.text("BILL SUMMARY",summaryX+4,summaryY+7);
-  const summaryRows=[["Subtotal",b.subtotal],["Discount",b.discount],["Total",b.total],["Paid",b.paid],["Balance Due",b.balance]];
-  let sy=summaryY+13;
-  summaryRows.forEach((r,i)=>{
-    doc.setFont("helvetica",i===2||i===4?"bold":"normal");doc.setFontSize(i===2?9:8);
-    doc.text(r[0],summaryX+4,sy);doc.text(money(r[1]),summaryX+summaryW-4,sy,{align:"right"});
-    if(i===2)doc.setDrawColor(205,210,220),doc.line(summaryX+3,sy+2,summaryX+summaryW-3,sy+2);
-    sy+=6;
-  });
-  const signY=boxY+outerH-8;
-  if(shop.signature){try{doc.addImage(shop.signature,shop.signature.startsWith("data:image/jpeg")?"JPEG":"PNG",right-45,signY-18,31,13)}catch(e){}}
-  doc.setDrawColor(100,110,130);doc.line(right-55,signY-2,right-5,signY-2);
-  doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text("Authorized signature / seal",right-30,signY+2,{align:"center"});
-  drawFooter();
-  return doc.output("blob");
+  if(y+10>bottom){await nextTablePage();doc.setFont("helvetica","normal");doc.setFontSize(8.5)}
+  doc.setFillColor(242,245,250);doc.setDrawColor(175,185,205);doc.rect(left,y,width,9,"FD");doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("TOTAL",left+14,y+6);doc.text(pdfMoney(b.total),right-3,y+6,{align:"right"});y+=14;
+  const wrap=(value,maxWidth)=>{doc.setFont("helvetica","normal");doc.setFontSize(8);return doc.splitTextToSize(String(value||"-"),maxWidth)};
+  const notes=wrap(b.notes||"Thank you for your business.",91),terms=wrap(shop.terms||"General Terms & Conditions apply.",91);
+  const numberWords=n=>{n=Math.round(Number(n)||0);if(n===0)return "Zero";const one=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],ten=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];const under=x=>x<20?one[x]:ten[Math.floor(x/10)]+(x%10?" "+one[x%10]:"");const chunk=x=>{let s="";if(x>=100){s+=one[Math.floor(x/100)]+" Hundred ";x%=100}return s+under(x)};let out="",units=[[10000000,"Crore"],[100000,"Lakh"],[1000,"Thousand"],[1,""]];for(const [v,label] of units){if(n>=v){const q=Math.floor(n/v);out+=chunk(q)+(label?" "+label:" ");n%=v}}return out.trim()};
+  const totalNum=Number(b.total)||0,whole=Math.floor(totalNum),paise=Math.round((totalNum-whole)*100),words=`Rupees ${numberWords(whole)}${paise?" and "+numberWords(paise)+" Paise":""} only`;
+  const wordLines=doc.splitTextToSize(`Total in words: ${words}`,91);
+  const leftH=13+wordLines.length*4+7+5+notes.length*4+6+5+terms.length*4;
+  const summaryH=43,signH=22,outerH=Math.max(78,leftH+9,12+summaryH+signH+8);
+  if(y+outerH>bottom){await nextTablePage();y+=2}
+  const boxY=y,summaryX=117,summaryW=79,summaryY=boxY+12;
+  doc.setDrawColor(115,130,155);doc.setLineWidth(.55);doc.roundedRect(left,12,width,1,2,2,"S");
+  doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(25,40,65);doc.text("INVOICE CLOSING DETAILS",left+5,boxY+7);
+  let ly=boxY+14;doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(45,50,60);doc.text(wordLines,left+5,ly);ly+=wordLines.length*4+4;
+  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("NOTES",left+5,ly);ly+=4.5;doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(notes,left+5,ly);ly+=notes.length*4+4;
+  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("TERMS & CONDITIONS",left+5,ly);ly+=4.5;doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(terms,left+5,ly);
+  doc.setDrawColor(155,166,185);doc.setFillColor(248,249,252);doc.roundedRect(summaryX,summaryY,summaryW,summaryH,1.5,1.5,"FD");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(25,40,65);doc.text("BILL SUMMARY",summaryX+4,summaryY+7);
+  const summaryRows=[["Subtotal",b.subtotal],["Discount",b.discount],["Total",b.total],["Paid",b.paid],["Balance Due",b.balance]];let sy=summaryY+13;
+  summaryRows.forEach((r,i)=>{doc.setFont("helvetica",i===2||i===4?"bold":"normal");doc.setFontSize(i===2?9:8);doc.text(r[0],summaryX+4,sy);doc.text(pdfMoney(r[1]),summaryX+summaryW-4,sy,{align:"right"});if(i===2){doc.setDrawColor(205,210,220);doc.line(summaryX+3,sy+2,summaryX+summaryW-3,sy+2)}sy+=6});
+  // Stamp/signature is deliberately below the summary box, never inside it.
+  const stampTop=summaryY+summaryH+5,stampCenter=summaryX+summaryW/2;
+  if(shop.signature){try{const fmt=String(shop.signature).startsWith("data:image/jpeg")?"JPEG":"PNG";doc.addImage(shop.signature,fmt,stampCenter-16,stampTop,32,11)}catch(e){}}
+  const signLineY=stampTop+14;doc.setDrawColor(100,110,130);doc.line(stampCenter-24,signLineY,stampCenter+24,signLineY);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text("Authorized signature / seal",stampCenter,signLineY+4,{align:"center"});
+  const closingBottom=Math.max(boxY+outerH,signLineY+7,ly+5);
+  // One continuous outer bill frame surrounds the bill table and all closing details.
+  pageFrameEnds.push(closingBottom+5);doc.setDrawColor(100,116,142);doc.setLineWidth(.65);doc.setPage(1);
+  for(let p=1;p<=pageFrameStarts.length;p++){doc.setPage(p);const top=pageFrameStarts[p-1],end=pageFrameEnds[p-1]||closingBottom+5;doc.roundedRect(left,top,width,Math.max(20,end-top),2,2,"S")}
+  drawFooter();return doc.output("blob");
 }
 async function previewInvoice(b){if(!b||!validBill(b))return;try{const blob=await makePdfBlob(b),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`${b.no||"BazaarBook-invoice"}.pdf`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast("Invoice PDF downloaded.")}catch(e){toast(e.message)}}
 async function shareBill(){const b=makeBillObject();if(!validBill(b))return;const text=`${state.shop.name||"Shop"} bill ${b.no}: Total ${money(b.total)}, paid ${money(b.paid)}, balance ${money(b.balance)}. Bill by BazaarBook.`;try{const blob=await makePdfBlob(b),file=new File([blob],`${b.no||"BazaarBook-invoice"}.pdf`,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"BazaarBook invoice",text})}else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");toast("PDF downloaded. Attach it in WhatsApp.")}}catch(e){if(e.name!=="AbortError")toast(e.message||"Sharing was not available.")}}
